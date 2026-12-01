@@ -6,6 +6,7 @@ import qs.Widgets
 import qs.Services
 import qs.Modules.Plugins
 import Quickshell.Services.Mpris
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -236,13 +237,13 @@ PluginComponent {
                 Row {
                     spacing: Theme.spacingS
 
-                    DankButton {
+                    DButton {
                         text: root.isLoved ? "Unlove" : "Love"
                         enabled: root.hasActiveMedia && !(root.service && root.service.lovePending)
                         onClicked: root.toggleLove()
                     }
 
-                    DankButton {
+                    DButton {
                         text: (root.service && root.service.scrobbleStatus === "error") ? "Retry" : "Refresh"
                         enabled: root.hasActiveMedia || !!(root.service && root.service.pendingScrobbles > 0)
                         onClicked: {
@@ -289,7 +290,7 @@ PluginComponent {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: "music_off"
                             size: Theme.iconSizeLarge
                             color: Theme.surfaceVariantText
@@ -333,7 +334,7 @@ PluginComponent {
                                     id: emptyLfmRow
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingXS
-                                    DankIcon {
+                                    DIcon {
                                         name: "check_circle"
                                         size: 13
                                         color: Theme.success
@@ -359,7 +360,7 @@ PluginComponent {
                                     id: emptyLbRow
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingXS
-                                    DankIcon {
+                                    DIcon {
                                         name: "check_circle"
                                         size: 13
                                         color: Theme.success
@@ -375,7 +376,7 @@ PluginComponent {
                             }
                         }
 
-                        DankButton {
+                        DButton {
                             visible: !!(service && service.pendingScrobbles > 0)
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: "Flush " + (service ? service.pendingScrobbles : 0) + " queued"
@@ -434,7 +435,7 @@ PluginComponent {
                             }
                         }
 
-                        DankIcon {
+                        DIcon {
                             visible: !(service && service.trackArtUrl) || popoutArt.status !== Image.Ready
                             name: "music_note"
                             size: Theme.iconSizeLarge * 2
@@ -456,7 +457,7 @@ PluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingXS
 
-                            DankIcon {
+                            DIcon {
                                 name: (service && service.isRemoteSource) ? "podcasts" : "album"
                                 size: 13
                                 color: (service && service.isRemoteSource) ? Theme.primary : Theme.surfaceVariantText
@@ -587,7 +588,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: root.statusIconName(service ? service.lastfmScrobbleStatus : "idle")
                                     size: 13
                                     color: root.statusIconColor(service ? service.lastfmScrobbleStatus : "idle")
@@ -602,7 +603,7 @@ PluginComponent {
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     visible: !!(service && service.lastfmLoved)
                                     name: "favorite"
                                     size: 12
@@ -635,7 +636,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: root.statusIconName(service ? service.listenbrainzScrobbleStatus : "idle")
                                     size: 13
                                     color: root.statusIconColor(service ? service.listenbrainzScrobbleStatus : "idle")
@@ -650,7 +651,7 @@ PluginComponent {
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     visible: !!(service && service.listenbrainzLoved)
                                     name: "favorite"
                                     size: 12
@@ -702,7 +703,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: root.isLoved ? "favorite" : "favorite_border"
                                     size: Theme.iconSizeSmall + 2
                                     color: root.isLoved ? Theme.error : Theme.widgetIconColor
@@ -739,7 +740,7 @@ PluginComponent {
                             border.color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.35)
                             border.width: 1
 
-                            DankIcon {
+                            DIcon {
                                 name: "sync"
                                 size: Theme.iconSizeSmall + 2
                                 color: Theme.primary
@@ -764,7 +765,7 @@ PluginComponent {
                             border.color: Qt.rgba(Theme.outline.r, Theme.outline.g, Theme.outline.b, 0.12)
                             border.width: 1
 
-                            DankIcon {
+                            DIcon {
                                 name: "person"
                                 size: Theme.iconSizeSmall + 2
                                 color: Theme.widgetIconColor
@@ -794,7 +795,7 @@ PluginComponent {
                             border.color: Qt.rgba(Theme.outline.r, Theme.outline.g, Theme.outline.b, 0.12)
                             border.width: 1
 
-                            DankIcon {
+                            DIcon {
                                 name: "open_in_new"
                                 size: Theme.iconSizeSmall + 2
                                 color: Theme.primary
@@ -824,7 +825,7 @@ PluginComponent {
                             border.color: Qt.rgba(Theme.outline.r, Theme.outline.g, Theme.outline.b, 0.12)
                             border.width: 1
 
-                            DankIcon {
+                            DIcon {
                                 name: "refresh"
                                 size: Theme.iconSizeSmall + 2
                                 color: Theme.widgetIconColor
@@ -954,7 +955,7 @@ PluginComponent {
             implicitWidth: root.hasActiveMedia ? pillRow.implicitWidth : 0
             implicitHeight: root.hasActiveMedia ? (pillRow.implicitHeight || 24) : 0
 
-            // Use DMS's native DankTooltip (a separate layer-shell window) like the
+            // Use DMS's native DTooltip (a separate layer-shell window) like the
             // built-in bar widgets, so the tooltip is never clipped by the bar window.
             property bool anyHover: pillMouse.containsMouse || heartMouse.containsMouse
             onAnyHoverChanged: {
@@ -971,7 +972,7 @@ PluginComponent {
             Loader {
                 id: hTipLoader
                 active: false
-                sourceComponent: DankTooltip {}
+                sourceComponent: DTooltip {}
             }
 
             Timer {
@@ -1117,7 +1118,7 @@ PluginComponent {
                     opacity: (service && service.lovePending) ? 0.55 : 1.0
                     anchors.verticalCenter: parent.verticalCenter
 
-                    DankIcon {
+                    DIcon {
                         name: root.isLoved ? "favorite" : "favorite_border"
                         size: parent.width
                         color: root.isLoved ? Theme.error : Theme.widgetIconColor
@@ -1151,7 +1152,7 @@ PluginComponent {
                 }
 
                 // Fallback icon if all optional elements are disabled so pill stays visible
-                DankIcon {
+                DIcon {
                     visible: !hArtRect.visible && !animRow.visible && !trackTextClip.visible && !heartContainer.visible
                     name: "music_note"
                     size: root.iconSize
@@ -1170,7 +1171,7 @@ PluginComponent {
             implicitHeight: root.hasActiveMedia ? pillCol.implicitHeight : 0
 
             // The bar window is too narrow on a vertical panel for an in-window tooltip
-            // (it gets clipped/wrapped). DankTooltip is a separate layer-shell window
+            // (it gets clipped/wrapped). DTooltip is a separate layer-shell window
             // positioned by global screen coordinates, so it renders fully and readable.
             property bool anyHover: pillMouseV.containsMouse || heartMouseV.containsMouse
             onAnyHoverChanged: {
@@ -1187,7 +1188,7 @@ PluginComponent {
             Loader {
                 id: vTipLoader
                 active: false
-                sourceComponent: DankTooltip {}
+                sourceComponent: DTooltip {}
             }
 
             Timer {
@@ -1272,7 +1273,7 @@ PluginComponent {
                     opacity: (service && service.lovePending) ? 0.55 : 1.0
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    DankIcon {
+                    DIcon {
                         name: root.isLoved ? "favorite" : "favorite_border"
                         size: parent.width
                         color: root.isLoved ? Theme.error : Theme.widgetIconColor
@@ -1296,7 +1297,7 @@ PluginComponent {
                 }
 
                 // Fallback icon if all optional elements are disabled
-                DankIcon {
+                DIcon {
                     visible: !vArtRect.visible && !animCol.visible && !heartContainerV.visible
                     name: "music_note"
                     size: root.iconSize
