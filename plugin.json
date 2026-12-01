@@ -15,5 +15,5 @@
 	"dependencies": ["python3"],
 	"capabilities": ["daemon", "dankbar-widget", "control-center", "ipc"],
 	"permissions": ["settings_read", "settings_write", "process", "network"],
-	"requires_dms": ">=1.5.0"
+	"requires_dms": ">=2.0.0"
 }
